@@ -1,29 +1,37 @@
-import { useRef, useLayoutEffect, useEffect, useCallback } from "react";
-import { FileCheck, UserCheck, ShieldCheck } from "lucide-react";
-import { LiquidGlass } from "@/components/ui/liquid-glass";
+import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const brasilCards = [
+type SupportCard = {
+  title: string;
+  description: string;
+  image: string;
+  fallback?: string;
+};
+
+const supportCards: SupportCard[] = [
   {
-    icon: FileCheck,
-    title: "Resolução ANVISA RDC 327/2019",
-    description:
-      "A resolução autoriza a importação de produtos de cannabis para fins medicinais mediante prescrição médica e autorização da agência.",
+    image: "/support-documents-green.webp",
+    title: "RDC 660/2022",
+    description: "Orientação baseada nas regras de importação para uso próprio.",
   },
   {
-    icon: UserCheck,
-    title: "Qualquer médico pode prescrever",
-    description:
-      "Médico registrado no CRM pode solicitar autorização de importação junto à ANVISA para seus pacientes. Não é necessário especialista.",
+    image: "/support-headset-green.webp",
+    title: "Atendimento humano",
+    description: "Explicação simples, suporte próximo e acolhimento em cada etapa.",
   },
   {
-    icon: ShieldCheck,
-    title: "Processo 100% legalizado",
+    image: "/support-security-green-v2.webp",
+    title: "Dados protegidos",
+    description: "Cuidado com documentos e informações sensíveis.",
+  },
+  {
+    image: "/infinity-clean.svg",
+    title: "Acompanhamento contínuo",
     description:
-      "Com a documentação correta, o paciente recebe autorização para importar o produto, que chega diretamente em casa, com total segurança jurídica.",
+      "Monitoramos o pedido, auxiliamos no rastreio e permanecemos disponíveis ao longo de todo o processo.",
   },
 ];
 
@@ -36,21 +44,16 @@ export function ProblemSection() {
     if (!containerRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Header animation com texto revelando da esquerda
       if (headerRef.current) {
         const elements = headerRef.current.children;
-        gsap.fromTo(elements,
-          { 
-            x: -60, 
-            autoAlpha: 0,
-            clipPath: "inset(0 100% 0 0)",
-          },
+        gsap.fromTo(
+          elements,
+          { y: 40, autoAlpha: 0 },
           {
-            x: 0,
+            y: 0,
             autoAlpha: 1,
-            clipPath: "inset(0 0% 0 0)",
-            duration: 0.9,
-            stagger: 0.15,
+            duration: 0.8,
+            stagger: 0.12,
             ease: "power3.out",
             scrollTrigger: {
               trigger: headerRef.current,
@@ -61,22 +64,17 @@ export function ProblemSection() {
         );
       }
 
-      // Cards animation com shake sutil para indicar "problema"
       if (cardsRef.current) {
         const cards = cardsRef.current.children;
-        
-        gsap.fromTo(cards,
-          { 
-            y: 60, 
-            autoAlpha: 0,
-            scale: 0.9,
-          },
+        gsap.fromTo(
+          cards,
+          { y: 50, autoAlpha: 0, scale: 0.97 },
           {
             y: 0,
             autoAlpha: 1,
             scale: 1,
             duration: 0.7,
-            stagger: 0.15,
+            stagger: 0.12,
             ease: "power3.out",
             scrollTrigger: {
               trigger: cardsRef.current,
@@ -91,97 +89,75 @@ export function ProblemSection() {
     return () => ctx.revert();
   }, []);
 
-  // Hover handlers - separate from GSAP context for proper cleanup
-  const handleCardEnter = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    const iconContainer = card.querySelector('.problem-icon');
-    
-    gsap.to(card, {
-      y: -8,
-      scale: 1.02,
-      duration: 0.4,
-      ease: "power2.out",
-    });
-    
-    if (iconContainer) {
-      gsap.to(iconContainer, {
-        keyframes: [
-          { rotate: -5, duration: 0.1 },
-          { rotate: 5, duration: 0.1 },
-          { rotate: -5, duration: 0.1 },
-          { rotate: 5, duration: 0.1 },
-          { rotate: 0, duration: 0.1 },
-        ],
-        ease: "power2.out",
-      });
-    }
-  }, []);
-
-  const handleCardLeave = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    
-    gsap.to(card, {
-      y: 0,
-      scale: 1,
-      duration: 0.4,
-      ease: "power2.out",
-    });
-  }, []);
-
   return (
-    <section 
-      id="problem" 
-      className="relative py-24 md:py-32 bg-background overflow-hidden" 
+    <section
+      id="problem"
+      className="relative py-20 md:py-28 bg-gradient-to-br from-secondary/70 via-secondary/40 to-background overflow-hidden"
       ref={containerRef}
     >
-      {/* Background sutil */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
+      {/* Logo Natleaf em marca d'água no fundo */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+        <img
+          src="/natleaf-logo.webp"
+          alt=""
+          aria-hidden
+          className="w-[110vw] max-w-none h-auto opacity-[0.35]"
+        />
+      </div>
 
       <div className="container mx-auto px-6 md:px-8 lg:px-12 relative z-10">
-        {/* Header */}
+        {/* Cabeçalho em duas colunas */}
         <div
           ref={headerRef}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12 mb-12 md:mb-16"
         >
-          <span className="text-base font-medium text-primary tracking-wide uppercase mb-4 block gsap-hidden">
-            Regulamentação
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight leading-tight mb-6 gsap-hidden">
-            No Brasil, é possível —{" "}
-            <span className="text-primary">e é legal.</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-foreground leading-[1.08] max-w-3xl gsap-hidden">
+            Apoio completo para importar seu tratamento{" "}
+            <span className="text-primary">com segurança</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl gsap-hidden">
-            Desde 2019, a ANVISA regulamentou o uso de produtos à base de cannabis para fins medicinais. Com o processo correto, qualquer paciente pode ter acesso ao tratamento de forma legal e segura.
-          </p>
+
+          <div className="max-w-md lg:pt-2 space-y-3 gsap-hidden text-black">
+            <p className="text-sm md:text-base leading-relaxed">
+              A Natleaf apoia pacientes, familiares, médicos e clínicas em todas as etapas administrativas
+              da importação de produtos derivados de cannabis medicinal, conforme a{" "}
+              <strong className="text-black">RDC 660/2022</strong> da Anvisa.
+            </p>
+            <p className="text-sm leading-relaxed">
+              Com atendimento próximo, linguagem clara e orientação responsável, já ajudamos mais de
+              1.000 famílias a organizarem documentos e avançarem com mais segurança.
+            </p>
+            <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium" style={{ color: "#000" }}>
+              +1.000 famílias apoiadas
+            </span>
+          </div>
         </div>
 
-        {/* No Brasil - Cards */}
-        <div ref={cardsRef} className="grid md:grid-cols-3 gap-6">
-          {brasilCards.map((problem) => (
-            <div
-              key={problem.title}
-              className="gsap-hidden"
-              onMouseEnter={handleCardEnter}
-              onMouseLeave={handleCardLeave}
-            >
-              <LiquidGlass 
-                className="group h-full p-8 rounded-2xl hover:border-primary/50 transition-colors duration-300 cursor-pointer"
-              >
-                {/* Icon */}
-                <div className="problem-icon w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center mb-6 transition-all duration-300">
-                  <problem.icon className="w-6 h-6 text-primary" />
+        {/* Cards em 4 colunas */}
+        <div ref={cardsRef} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {supportCards.map((card) => (
+            <div key={card.title} className="gsap-hidden">
+              <div className="group h-full rounded-2xl bg-card p-6 shadow-sm border border-border/70 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div className="mb-5 h-20 w-20 rounded-full border-2 border-primary/20 bg-white flex items-center justify-center overflow-hidden shadow-sm">
+                  <img
+                    src={card.image}
+                    alt=""
+                    className="h-16 w-16 object-contain"
+                    loading="lazy"
+                    onError={(e) => {
+                      if (card.fallback) {
+                        e.currentTarget.src = card.fallback;
+                        e.currentTarget.onerror = null;
+                      }
+                    }}
+                  />
                 </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300 mb-4">
-                  {problem.title}
+                <h3 className="text-base md:text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {card.title}
                 </h3>
-
-                {/* Description */}
-                <p className="text-muted-foreground leading-relaxed">
-                  {problem.description}
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  {card.description}
                 </p>
-              </LiquidGlass>
+              </div>
             </div>
           ))}
         </div>

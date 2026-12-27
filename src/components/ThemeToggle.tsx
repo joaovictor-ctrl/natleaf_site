@@ -1,10 +1,21 @@
 import { motion } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
+import { Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 interface ThemeToggleProps {
   className?: string;
 }
+
+const leafMaskStyle = {
+  WebkitMaskImage: "url(/NATLEAF-LOGO-FOLHA.png)",
+  maskImage: "url(/NATLEAF-LOGO-FOLHA.png)",
+  WebkitMaskSize: "contain",
+  maskSize: "contain",
+  WebkitMaskRepeat: "no-repeat",
+  maskRepeat: "no-repeat",
+  WebkitMaskPosition: "center",
+  maskPosition: "center",
+};
 
 export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   const { toggleTheme, resolvedTheme } = useTheme();
@@ -13,95 +24,73 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   return (
     <motion.button
       onClick={toggleTheme}
-      className={`relative w-14 h-7 rounded-full overflow-hidden group cursor-pointer ${className}`}
+      className={`relative w-16 h-8 rounded-full overflow-hidden cursor-pointer focus:outline-none ${className}`}
       style={{
-        background: isDark
-          ? "linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%)"
-          : "linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.4) 100%)",
-        backdropFilter: "blur(20px) saturate(180%)",
-        WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        border: isDark
-          ? "1px solid rgba(255, 255, 255, 0.15)"
-          : "1px solid rgba(255, 255, 255, 0.5)",
+        background: isDark ? "#1b1b1d" : "#f8f3ea",
+        border: isDark ? "2px solid #2f2f33" : "2px solid #1c1c1c",
         boxShadow: isDark
-          ? "0 4px 16px 0 rgba(31, 38, 135, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.15)"
-          : "0 4px 16px 0 rgba(31, 38, 135, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.6)",
+          ? "inset 0 2px 6px rgba(0,0,0,0.8)"
+          : "inset 0 1px 2px rgba(0,0,0,0.08)",
       }}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.96 }}
       aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
       role="switch"
       aria-checked={isDark}
     >
-      {/* Brilho superior */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px z-10"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%)",
-        }}
-      />
-
-      {/* Reflexo animado */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: isDark
-            ? "radial-gradient(circle at 50% 0%, rgba(147, 197, 253, 0.2) 0%, transparent 60%)"
-            : "radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.15) 0%, transparent 60%)",
-        }}
-        animate={{
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-
-      {/* Ícones de fundo */}
-      <div className="absolute inset-0 flex items-center justify-between px-1.5">
-        <Sun className={`w-3.5 h-3.5 transition-opacity duration-300 ${isDark ? "opacity-40 text-amber-400/50" : "opacity-0"}`} />
-        <Moon className={`w-3.5 h-3.5 transition-opacity duration-300 ${isDark ? "opacity-0" : "opacity-40 text-blue-300/50"}`} />
+      {/* Ícones do trilho */}
+      <div className="absolute inset-0 flex items-center justify-between px-2">
+        <span
+          className="block w-4 h-4 transition-opacity duration-300"
+          style={{
+            ...leafMaskStyle,
+            backgroundColor: "#4a4a4f",
+            opacity: isDark ? 1 : 0,
+          }}
+        />
+        <Moon
+          className="w-4 h-4 transition-opacity duration-300"
+          style={{ color: "#cfc9c0", opacity: isDark ? 0 : 1 }}
+          fill="currentColor"
+          strokeWidth={1}
+        />
       </div>
 
-      {/* Switch thumb com ícone */}
+      {/* Thumb */}
       <motion.div
-        className="absolute top-0.5 w-6 h-6 rounded-full flex items-center justify-center"
+        className="absolute top-0.5 w-7 h-7 rounded-full flex items-center justify-center"
         style={{
-          background: isDark
-            ? "linear-gradient(135deg, rgba(147, 197, 253, 0.9) 0%, rgba(96, 165, 250, 0.9) 100%)"
-            : "linear-gradient(135deg, rgba(251, 191, 36, 0.9) 0%, rgba(245, 158, 11, 0.9) 100%)",
+          background: isDark ? "#111113" : "#f6b51b",
           boxShadow: isDark
-            ? "0 2px 8px rgba(147, 197, 253, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)"
-            : "0 2px 8px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5)",
+            ? "0 0 0 2px #f59e0b, 0 0 14px 3px rgba(245,158,11,0.7)"
+            : "0 2px 6px rgba(0,0,0,0.25)",
         }}
-        animate={{
-          x: isDark ? 30 : 2,
-        }}
+        animate={{ x: isDark ? 30 : 2 }}
         transition={{
           type: "spring",
           stiffness: 500,
           damping: 30,
         }}
       >
-        <motion.div
-          animate={{
-            rotate: isDark ? 0 : 0,
-            scale: 1,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 20,
-          }}
-        >
-          {isDark ? (
-            <Moon className="w-3.5 h-3.5 text-slate-900" />
-          ) : (
-            <Sun className="w-3.5 h-3.5 text-amber-900" />
-          )}
-        </motion.div>
+        {isDark ? (
+          <Moon
+            className="w-4 h-4"
+            style={{
+              color: "#fbbf24",
+              filter: "drop-shadow(0 0 4px rgba(251,191,36,0.9))",
+            }}
+            fill="currentColor"
+            strokeWidth={1}
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="block w-4 h-4"
+            style={{
+              ...leafMaskStyle,
+              backgroundColor: "#166534",
+            }}
+          />
+        )}
       </motion.div>
     </motion.button>
   );

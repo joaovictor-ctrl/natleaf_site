@@ -1,13 +1,14 @@
 import { useRef, useLayoutEffect, useCallback, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP_URL, MEDICAL_GUIDE_URL } from "@/lib/contact";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Store original title text to prevent innerHTML corruption
-const ORIGINAL_TITLE = "Pronto para dar o primeiro passo?";
+const ORIGINAL_TITLE = "Quer entender se a Natleaf pode apoiar o seu caso?";
 
 export function CTASection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,10 +132,10 @@ export function CTASection() {
 
       // Button animation with bounce
       if (buttonRef.current) {
-        const button = buttonRef.current.querySelector('button');
-        gsap.fromTo(button,
-          { 
-            y: 40, 
+        const buttons = buttonRef.current.querySelectorAll('button');
+        gsap.fromTo(buttons,
+          {
+            y: 40,
             autoAlpha: 0,
             scale: 0.8,
           },
@@ -143,6 +144,7 @@ export function CTASection() {
             autoAlpha: 1,
             scale: 1,
             duration: 0.6,
+            stagger: 0.15,
             ease: "back.out(2)",
             scrollTrigger: {
               trigger: buttonRef.current,
@@ -255,20 +257,33 @@ export function CTASection() {
               ref={subtitleRef}
               className="text-lg text-primary-foreground/80 mb-10 max-w-xl mx-auto gsap-hidden"
             >
-              Entre em contato com a Natleaf hoje. Nossa equipe vai avaliar seu caso, esclarecer todas as dúvidas e te mostrar como começar — sem complicação.
+              Inicie uma conversa pelo WhatsApp. O primeiro contato serve para entender a situação, explicar o
+              processo e indicar quais informações precisam ser organizadas.
             </p>
 
-            <div ref={buttonRef}>
+            <div ref={buttonRef} className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <Button
                 size="lg"
                 variant="secondary"
-                className="group px-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90 gsap-hidden"
+                className="group px-8 w-full sm:w-auto bg-primary-foreground text-primary hover:bg-primary-foreground/90 gsap-hidden"
                 onMouseEnter={handleButtonEnter}
                 onMouseLeave={handleButtonLeave}
                 onMouseMove={handleButtonMove}
-                onClick={() => window.open('https://wa.me/5521971201512?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20reuni%C3%A3o.', '_blank')}
+                onClick={() => window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer")}
               >
-                Falar com a equipe Natleaf
+                Falar no WhatsApp
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-2 duration-300" />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="group px-8 w-full sm:w-auto border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground gsap-hidden"
+                onMouseEnter={handleButtonEnter}
+                onMouseLeave={handleButtonLeave}
+                onMouseMove={handleButtonMove}
+                onClick={() => window.open(MEDICAL_GUIDE_URL, "_blank", "noopener,noreferrer")}
+              >
+                Acessar guia médico
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-2 duration-300" />
               </Button>
             </div>
