@@ -1,5 +1,4 @@
-import { useRef, useLayoutEffect, useState } from "react";
-import { ClipboardCheck, Stethoscope, FileCheck, ShieldCheck, Heart } from "lucide-react";
+import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -7,34 +6,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   {
-    icon: ClipboardCheck,
+    image: "/picto-handshake.svg",
     number: "01",
-    title: "Avaliação",
-    description: "Análise do seu caso e verificação de elegibilidade para o tratamento.",
+    title: "Acolhimento e orientação inicial",
+    description:
+      "Entendemos cada caso, esclarecemos dúvidas e orientamos o paciente com atenção e linguagem clara.",
   },
   {
-    icon: Stethoscope,
+    image: "/picto-document.svg",
     number: "02",
-    title: "Apoio médico",
-    description: "Suporte completo ao seu médico para indicar e prescrever com segurança.",
+    title: "Organização da documentação",
+    description:
+      "Auxiliamos na conferência e organização dos documentos necessários para dar andamento ao processo.",
   },
   {
-    icon: FileCheck,
+    image: "/picto-shield.svg",
     number: "03",
-    title: "Documentação",
-    description: "Nós montamos e protocolamos todos os documentos na ANVISA por você.",
+    title: "Suporte na autorização",
+    description:
+      "Apoiamos o paciente na solicitação da autorização junto à Anvisa, conforme a RDC 660/2022.",
   },
   {
-    icon: ShieldCheck,
+    image: "/infinity-clean.svg",
     number: "04",
-    title: "Autorização",
-    description: "Acompanhamos o processo até a autorização de importação ser emitida.",
-  },
-  {
-    icon: Heart,
-    number: "05",
-    title: "Tratamento",
-    description: "Produto entregue. Tratamento iniciado. Você cuida de si mesmo.",
+    title: "Acompanhamento contínuo",
+    description:
+      "Monitoramos o pedido, auxiliamos no rastreio e permanecemos disponíveis ao longo de todo o processo.",
   },
 ];
 
@@ -215,13 +212,13 @@ export function ProcessSection() {
           className="text-center max-w-3xl mx-auto mb-20"
         >
           <span className="text-base font-medium text-primary tracking-wide uppercase mb-4 block gsap-hidden">
-            Processo
+            Como funciona
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight mb-4 gsap-hidden">
-            Da dúvida ao <span className="text-primary">tratamento</span>: cada etapa com você.
+            Suporte desde o <span className="text-primary">início</span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto gsap-hidden">
-            Acompanhamos você do início ao fim, sem que você precise entender de burocracia, legislação ou importação.
+            Ajudamos a organizar o processo, acompanhar as etapas e te manter informado.
           </p>
         </div>
 
@@ -238,7 +235,7 @@ export function ProcessSection() {
           />
 
           {/* Timeline Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-14 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-14 md:gap-6">
             {steps.map((step, index) => (
               <div
                 key={step.title}
@@ -246,8 +243,13 @@ export function ProcessSection() {
                 className="relative flex flex-col items-center text-center"
               >
                 {/* Dot */}
-                <div className="timeline-dot w-20 h-20 rounded-full bg-muted border-4 border-background shadow-lg flex items-center justify-center mb-8 relative z-10 transition-colors duration-300 [&.active]:bg-primary">
-                  <step.icon className="step-icon w-8 h-8 text-primary [.timeline-dot.active_&]:text-primary-foreground transition-colors duration-300" />
+                <div className="timeline-dot w-20 h-20 rounded-full flex items-center justify-center mb-8 relative z-10">
+                  <img
+                    src={step.image}
+                    alt=""
+                    className="step-icon w-20 h-20 object-contain drop-shadow-md"
+                    loading="lazy"
+                  />
                 </div>
 
                 {/* Content */}

@@ -4,15 +4,16 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "@/hooks/use-theme";
+import { MEDICAL_GUIDE_URL } from "@/lib/contact";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const navLinks = [
-  { name: "No Brasil", href: "#problem" },
-  { name: "O que é CBD", href: "#solution" },
-  { name: "Para médicos", href: "#services" },
+  { name: "O que fazemos", href: "#problem" },
   { name: "Como funciona", href: "#process" },
-  { name: "Começar agora", href: "#contact", cta: true },
+  { name: "FAQ", href: "#faq" },
+  { name: "Contato", href: "#contact" },
+  { name: "Guia para médicos", href: MEDICAL_GUIDE_URL, cta: true, external: true },
 ];
 
 export function Navbar() {
@@ -250,7 +251,7 @@ export function Navbar() {
           }`}>
             <a href="#" className="flex items-center">
               <img 
-                src="/NATLEAF-LOGO.avif"
+                src="/natleaf-logo.webp"
                 alt="NatLeaf" 
                 className={`w-auto transition-all duration-500 ${
                   isScrolled ? "h-8" : "h-12"
@@ -270,6 +271,8 @@ export function Navbar() {
                     key={link.name}
                     ref={(el) => { navLinksRef.current[index] = el; }}
                     href={link.href}
+                    target={"external" in link && link.external ? "_blank" : undefined}
+                    rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={
                       isCta
@@ -351,6 +354,8 @@ export function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
+                  target={"external" in link && link.external ? "_blank" : undefined}
+                  rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={
                     isCta

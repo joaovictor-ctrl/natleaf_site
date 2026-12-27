@@ -1,7 +1,8 @@
 import { useRef, useLayoutEffect, useCallback } from "react";
-import { FileCheck, Activity, Package, RefreshCw, Check, ArrowRight } from "lucide-react";
+import { ShieldCheck, FileCheck, HeartHandshake, Lock, Check, ArrowRight } from "lucide-react";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { Button } from "@/components/ui/button";
+import { whatsappUrl } from "@/lib/contact";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -9,32 +10,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const differentials = [
   {
-    icon: FileCheck,
+    icon: ShieldCheck,
     number: "01",
-    title: "Protocolo ANVISA",
+    title: "Orientação responsável",
     description:
-      "Reunimos, revisamos e protocolamos toda a documentação exigida para a autorização de importação.",
+      "Explicamos o processo com clareza, sem promessas e com base nas normas da Anvisa.",
   },
   {
-    icon: Activity,
+    icon: FileCheck,
     number: "02",
-    title: "Acompanhamento do processo",
+    title: "Suporte regulatório",
     description:
-      "Monitoramos o andamento junto à ANVISA e respondemos a eventuais exigências em tempo hábil.",
+      "Orientação baseada na RDC 660/2022 para importação de uso próprio.",
   },
   {
-    icon: Package,
+    icon: HeartHandshake,
     number: "03",
-    title: "Importação e logística",
+    title: "Atendimento próximo",
     description:
-      "Após a autorização, cuidamos da importação do produto, desembaraço aduaneiro e entrega ao paciente.",
+      "Você fala com pessoas de verdade, que acompanham o seu caso.",
   },
   {
-    icon: RefreshCw,
+    icon: Lock,
     number: "04",
-    title: "Renovações futuras",
+    title: "Sigilo e segurança",
     description:
-      "Gerenciamos as renovações periódicas da autorização para que seu tratamento nunca seja interrompido.",
+      "Cuidado com documentos e informações sensíveis durante todo o processo.",
   },
 ];
 
@@ -170,18 +171,20 @@ export function WhyKairusSection() {
             {/* CTA em tópicos */}
             <div className="gsap-hidden space-y-8">
               <h3 className="text-2xl md:text-3xl font-semibold text-foreground leading-tight">
-                A gente cuida de tudo. Você só cuida de se tratar.
+                A gente cuida do processo. Você só cuida de se tratar.
               </h3>
               <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-                Muitas pessoas desistem do tratamento antes mesmo de começar, pela complexidade dos trâmites. A Natleaf existe para isso não acontecer mais.
+                Muitas pessoas desistem do tratamento antes mesmo de começar, pela complexidade dos trâmites.
+                A Natleaf existe para apoiar pacientes, famílias, médicos e clínicas na importação de Cannabis
+                medicinal para uso próprio, com orientação especializada conforme a RDC 660/2022.
               </p>
               <ul className="space-y-4 text-left max-w-2xl w-full text-base md:text-lg text-foreground font-medium leading-relaxed">
                 {[
                   "Sem papelada para você resolver",
-                  "Sem ficar aguardando retorno da ANVISA sozinho",
+                  "Acompanhamento das etapas da Anvisa",
                   "Sem dúvidas sem resposta",
-                  "Com suporte real em cada etapa",
-                  "Com transparência total do processo",
+                  "Suporte humano em cada etapa",
+                  "Transparência total do processo",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
@@ -231,13 +234,10 @@ export function WhyKairusSection() {
               size="lg"
               className="h-12 px-10 text-base w-full sm:w-auto [&_svg]:w-5 [&_svg]:h-5"
               onClick={() =>
-                window.open(
-                  "https://wa.me/5521971201512?text=Ol%C3%A1!%20Quero%20essa%20ajuda%20agora.",
-                  "_blank"
-                )
+                window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer")
               }
             >
-              Quero essa ajuda agora
+              Falar no WhatsApp
               <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </div>

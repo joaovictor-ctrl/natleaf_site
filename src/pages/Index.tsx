@@ -5,7 +5,7 @@ import { SolutionSection } from "@/components/SolutionSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { WhyKairusSection } from "@/components/WhyKairusSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 // import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
@@ -20,11 +20,19 @@ const Index = () => {
       <main>
         <HeroSection />
         <ProblemSection />
+        <div className="relative py-10 md:py-14 overflow-hidden" aria-hidden="true">
+          <img
+            src="/natleaf-hand-dropper.webp"
+            alt=""
+            className="mx-auto w-[640px] max-w-[90vw] h-auto opacity-95"
+            loading="lazy"
+          />
+        </div>
         <SolutionSection />
         <ServicesSection />
         <ProcessSection />
         <WhyKairusSection />
-        <TestimonialsSection />
+        <FAQSection />
         <CTASection />
       </main>
       <Footer />

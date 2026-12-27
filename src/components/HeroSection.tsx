@@ -1,7 +1,8 @@
 import { useRef, useEffect, useLayoutEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, HeartHandshake, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP_URL, MEDICAL_GUIDE_URL } from "@/lib/contact";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -9,11 +10,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subheadlineRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const badgesRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -35,6 +38,15 @@ export function HeroSection() {
         gsap.fromTo(gridRef.current,
           { autoAlpha: 0, scale: 1.1 },
           { autoAlpha: 0.02, scale: 1, duration: 2, ease: "power2.out" }
+        );
+      }
+
+      // Eyebrow
+      if (eyebrowRef.current) {
+        tl.fromTo(eyebrowRef.current,
+          { y: 20, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
+          0.1
         );
       }
 
@@ -64,6 +76,16 @@ export function HeroSection() {
           { y: 30, autoAlpha: 0, scale: 0.9 },
           { y: 0, autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.7)" },
           "-=0.5"
+        );
+      }
+
+      // Selos de confiança
+      if (badgesRef.current) {
+        const badges = badgesRef.current.querySelectorAll('.hero-badge');
+        tl.fromTo(badges,
+          { y: 20, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" },
+          "-=0.4"
         );
       }
 
@@ -135,7 +157,7 @@ export function HeroSection() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-visible bg-background"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
       {/* Ambient Glow Background */}
       <div 
@@ -158,66 +180,89 @@ export function HeroSection() {
         }}
       />
 
-      {/* Imagem das embalagens no fundo (metade direita da hero) */}
+      {/* Imagem de fundo oficial Natleaf */}
       <div
-        className="absolute inset-0 hidden lg:block pointer-events-none z-[1]"
+        className="absolute inset-0 pointer-events-none z-0"
         style={{
-          left: "50%",
-          backgroundImage: "url(/embalagens%20NatLeaf.svg)",
-          backgroundSize: "320% auto",
-          backgroundPosition: "center center",
+          backgroundImage: "url(/natleaf-hero-wide-clean.webp)",
+          backgroundSize: "auto 110%",
+          backgroundPosition: "right bottom",
           backgroundRepeat: "no-repeat",
         }}
+        aria-hidden
+      />
+      {/* Overlay para leitura do texto sobre a imagem */}
+      <div
+        className="absolute inset-0 pointer-events-none z-[1] bg-gradient-to-r from-background/80 via-background/40 to-transparent"
         aria-hidden
       />
 
       <motion.div
         style={{ y, opacity, scale }}
-        className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-20 sm:py-24 md:py-32 relative z-10 pointer-events-none overflow-visible"
+        className="w-full px-6 sm:px-8 md:px-12 lg:px-16 py-24 sm:py-28 md:py-32 relative z-10 pointer-events-none overflow-visible"
       >
         <div className="flex flex-col items-center lg:items-start">
           <div className="max-w-4xl w-full text-center lg:text-left pointer-events-auto">
+            {/* Eyebrow */}
+            <p
+              ref={eyebrowRef}
+              className="text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-primary mb-4 gsap-hidden"
+            >
+              Suporte regulatório e humano
+            </p>
+
             {/* Headline */}
             <h1
               ref={headlineRef}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight text-foreground leading-[1.15] sm:leading-[1.1] mb-4 sm:mb-6"
               style={{ perspective: "1000px" }}
             >
-              <span className="hero-word inline-block">O tratamento</span>{" "}
+              <span className="hero-word inline-block">Importação de</span>{" "}
+              <span className="hero-word inline-block">Cannabis medicinal</span>{" "}
               <br className="hidden sm:block" />
-              <span className="hero-word inline-block">que você precisa,</span>{" "}
+              <span className="hero-word inline-block text-primary">com mais clareza,</span>{" "}
               <br className="hidden sm:block" />
-              <span className="hero-word inline-block text-primary">sem a burocracia</span>{" "}
-              <span className="hero-word inline-block">que te paralisa.</span>
+              <span className="hero-word inline-block">segurança e acolhimento.</span>
             </h1>
 
             {/* Subheadline */}
             <p
               ref={subheadlineRef}
-              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl sm:max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10 leading-relaxed gsap-hidden"
+              className="text-base sm:text-lg md:text-xl text-foreground/85 max-w-xl sm:max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10 leading-relaxed gsap-hidden"
             >
-              A Natleaf cuida de cada detalhe do processo — da consulta médica à autorização da ANVISA. Você foca na saúde. A gente resolve o resto.
+              Apoiamos pacientes, famílias, médicos e clínicas em todas as etapas da importação de Cannabis
+              medicinal para uso próprio, com orientação especializada conforme a{" "}
+              <strong className="text-foreground">RDC 660/2022</strong>.
             </p>
 
             {/* CTAs */}
             <div
               ref={ctaRef}
-              className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 sm:gap-4 pointer-events-auto"
+              className="flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-3 sm:gap-4 pointer-events-auto"
             >
-              <Button 
-                size="lg" 
+              <Button
+                variant="outline"
+                size="lg"
+                className="group px-6 sm:px-8 w-full sm:w-auto bg-background/90 backdrop-blur-md border-primary/30 hover:bg-background gsap-hidden"
+                onClick={() => window.open(MEDICAL_GUIDE_URL, "_blank", "noopener,noreferrer")}
+              >
+                Guia para médicos
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <Button
+                size="lg"
                 className="group px-6 sm:px-8 w-full sm:w-auto relative overflow-hidden gsap-hidden"
-                onClick={() => window.open('https://wa.me/5521971201512?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20especialista.', '_blank')}
+                onClick={() => window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer")}
               >
                 <span className="relative z-10 flex items-center">
-                  Quero começar meu tratamento
+                  Falar no WhatsApp
                   <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="group px-6 sm:px-8 w-full sm:w-auto gsap-hidden"
+              <Button
+                variant="outline"
+                size="lg"
+                className="group px-6 sm:px-8 w-full sm:w-auto bg-background/90 backdrop-blur-md border-primary/30 hover:bg-background gsap-hidden"
                 onClick={(e) => {
                   e.preventDefault();
                   const servicesSection = document.getElementById("process");
@@ -233,9 +278,28 @@ export function HeroSection() {
                   }
                 }}
               >
-                Ver como funciona
+                Entender o processo
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
+            </div>
+
+            {/* Selos de confiança */}
+            <div
+              ref={badgesRef}
+              className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm font-medium text-foreground"
+            >
+              <span className="hero-badge inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md gsap-hidden">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                Conformidade com a RDC 660/2022
+              </span>
+              <span className="hero-badge inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md gsap-hidden">
+                <HeartHandshake className="w-4 h-4 text-primary" />
+                Atendimento humano e especializado
+              </span>
+              <span className="hero-badge inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md gsap-hidden">
+                <Lock className="w-4 h-4 text-primary" />
+                Segurança e transparência em todo o processo
+              </span>
             </div>
           </div>
         </div>

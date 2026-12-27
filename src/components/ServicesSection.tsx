@@ -1,7 +1,8 @@
 import { useRef, useLayoutEffect, useCallback } from "react";
-import { BookOpenCheck, FileText, Pill, ArrowRight, Check } from "lucide-react";
+import { ShieldCheck, FileText, HeartHandshake, ArrowRight, Check } from "lucide-react";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP_URL } from "@/lib/contact";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -9,31 +10,22 @@ gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
-    icon: BookOpenCheck,
-    title: "Embasamento científico por caso",
+    icon: ShieldCheck,
+    title: "Orientação regulatória",
     description:
-      "Disponibilizamos literatura clínica atualizada e resumos por patologia para que você prescreva com confiança e respaldo científico.",
-    features: ["Literatura clínica", "Resumos por patologia"],
-    color: "from-emerald-500/20 to-emerald-600/10",
-    hoverColor: "from-emerald-500/30 to-emerald-600/20",
+      "Esclarecemos as regras da RDC 660/2022 para que você e seus pacientes entendam o processo de importação para uso próprio.",
   },
   {
     icon: FileText,
-    title: "Documentação sem fricção",
+    title: "Suporte documental",
     description:
-      "Orientamos e gerenciamos toda a papelada exigida pela ANVISA — você assina a prescrição, nós resolvemos o resto.",
-    features: ["Modelos de prescrição", "Adequação ANVISA"],
-    color: "from-emerald-500/20 to-emerald-600/10",
-    hoverColor: "from-emerald-500/30 to-emerald-600/20",
+      "Auxiliamos na conferência e organização dos documentos necessários para dar andamento ao processo.",
   },
   {
-    icon: Pill,
-    title: "Protocolos de dosagem prontos",
+    icon: HeartHandshake,
+    title: "Acompanhamento da jornada",
     description:
-      "Fornecemos protocolos de dosagem baseados em evidências para as principais indicações, facilitando sua tomada de decisão clínica.",
-    features: ["Protocolos prontos", "Titulação segura"],
-    color: "from-emerald-500/20 to-emerald-600/10",
-    hoverColor: "from-emerald-500/30 to-emerald-600/20",
+      "Monitoramos o pedido, auxiliamos no rastreio e permanecemos disponíveis para suporte ao longo de todo o processo.",
   },
 ];
 
@@ -257,14 +249,14 @@ export function ServicesSection() {
           >
             <div>
               <span className="text-base font-medium text-primary tracking-wide uppercase mb-4 block">
-                Para médicos
+                Para médicos e clínicas
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight mb-4">
-                Quer começar a <span className="text-primary">prescrever CBD?</span> A gente te apoia.
+                Quer apoiar seus pacientes na <span className="text-primary">importação?</span> A gente te apoia.
               </h2>
               <p className="text-muted-foreground text-lg md:text-xl">
-                Você não precisa ser especialista em cannabis medicinal para prescrever. A Natleaf oferece suporte
-                técnico e operacional completo para que você indique com segurança, embasamento e sem burocracia.
+                A Natleaf oferece suporte documental, regulatório e operacional para médicos e clínicas que
+                acompanham pacientes na importação de Cannabis medicinal para uso próprio, conforme a RDC 660/2022.
               </p>
             </div>
 
@@ -297,16 +289,16 @@ export function ServicesSection() {
               <LiquidGlass className="p-8 md:p-10 rounded-3xl hover:border-primary/50 transition-colors duration-300">
                 <div className="flex flex-col items-center text-center">
                   <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
-                    O que você recebe ao trabalhar com a Natleaf:
+                    Como a Natleaf apoia médicos e clínicas:
                   </h3>
                   <ul className="space-y-4 text-left max-w-2xl mb-8 w-full text-base md:text-lg text-foreground font-medium leading-relaxed">
                     {[
-                      "Resumos científicos por indicação clínica",
-                      "Modelos de prescrição adequados à ANVISA",
-                      "Protocolos de dosagem e titulação",
-                      "Suporte nos aspectos legais e regulatórios",
-                      "Canal direto para dúvidas a qualquer momento",
-                      "Atualizações contínuas sobre novas evidências",
+                      "Orientação clara sobre a RDC 660/2022",
+                      "Suporte na organização da documentação",
+                      "Acompanhamento das etapas de autorização",
+                      "Comunicação direta para dúvidas",
+                      "Cuidado com dados e informações sensíveis",
+                      "Atualizações sobre o andamento do pedido",
                     ].map((item) => (
                       <li key={item} className="flex items-center gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
@@ -321,12 +313,12 @@ export function ServicesSection() {
                     className="h-12 px-10 text-base w-full sm:w-auto [&_svg]:w-5 [&_svg]:h-5"
                     onClick={() =>
                       window.open(
-                        "https://wa.me/5521971201512?text=Ol%C3%A1!%20Gostaria%20de%20come%C3%A7ar%20a%20prescrever%20CBD%20com%20a%20Natleaf.",
+                        whatsappUrl("Olá! Sou médico(a) e gostaria de entender como a Natleaf pode apoiar meus pacientes na importação de Cannabis medicinal."),
                         "_blank"
                       )
                     }
                   >
-                    Quero começar a prescrever
+                    Falar com a Natleaf
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </div>

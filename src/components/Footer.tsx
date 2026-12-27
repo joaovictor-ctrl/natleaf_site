@@ -3,21 +3,22 @@ import { Linkedin, Github, Instagram } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTheme } from "@/hooks/use-theme";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, MEDICAL_GUIDE_URL } from "@/lib/contact";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const footerLinks = {
   company: [
-    { name: "Sobre nós", href: "#about" },
-    { name: "Carreiras", href: "#" },
-    { name: "Blog", href: "#" },
+    { name: "O que fazemos", href: "#problem" },
+    { name: "Como funciona", href: "#process" },
+    { name: "Dúvidas", href: "#faq" },
     { name: "Contato", href: "#contact" },
   ],
   services: [
-    { name: "Inteligência Artificial", href: "#services" },
-    { name: "Automação", href: "#services" },
-    { name: "Desenvolvimento", href: "#services" },
-    { name: "Consultoria", href: "#services" },
+    { name: "Suporte documental", href: "#solution" },
+    { name: "Para médicos e clínicas", href: "#services" },
+    { name: "Guia para médicos", href: MEDICAL_GUIDE_URL, external: true },
+    { name: "FAQ", href: "#faq" },
   ],
   legal: [
     { name: "Privacidade", href: "#" },
@@ -147,14 +148,20 @@ export function Footer() {
           >
             <a href="#" className="mb-4 block">
               <img 
-                src="/NATLEAF-LOGO.avif"
+                src="/natleaf-logo.webp"
                 alt="NatLeaf"
                 className="h-16 w-auto"
               />
             </a>
-            <p className="text-sm text-muted-foreground mb-6 max-w-xs">
-              Apoio completo para pacientes que buscam tratamento com cannabis medicinal no Brasil. Cuidamos da burocracia para que você cuide da sua saúde.
+            <p className="text-sm text-muted-foreground mb-4 max-w-xs">
+              Suporte documental e operacional para importação de Cannabis medicinal. Conteúdo informativo, sem substituição de avaliação médica.
             </p>
+            <a
+              href={CONTACT_PHONE_HREF}
+              className="text-sm font-medium text-primary hover:underline mb-6 inline-block"
+            >
+              Atendimento: {CONTACT_PHONE_DISPLAY}
+            </a>
             <div className="flex gap-3">
               {socialLinks.map((social, index) => (
                 <a
@@ -197,6 +204,8 @@ export function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    target={"external" in link && link.external ? "_blank" : undefined}
+                    rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 inline-block"
                   >
                     {link.name}
@@ -233,7 +242,7 @@ export function Footer() {
             © {new Date().getFullYear()} Natleaf. Todos os direitos reservados.
           </p>
           <p className="text-sm text-muted-foreground">
-            As informações deste site são informativas e não substituem a consulta médica. O uso de cannabis medicinal deve ser sempre acompanhado por um profissional habilitado.
+            Conteúdo informativo, sem substituição de avaliação médica.
           </p>
         </div>
       </div>
